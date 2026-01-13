@@ -17,16 +17,11 @@ import java.util.List;
 @AllArgsConstructor
 public class WebSecurityConfig implements WebMvcConfigurer {
 
-  private JWTRequestFilter jwtRequestFilter;
-
-  private final UploadConfig uploadConfig;
-
   @Bean
   public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
       http
           .csrf().disable()
           .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-          .addFilterBefore(jwtRequestFilter, AuthorizationFilter.class)
           .authorizeHttpRequests(auth -> auth
               // ВАЖНО: Разрешаем ВСЕ пути связанные с API документацией
               .requestMatchers(
