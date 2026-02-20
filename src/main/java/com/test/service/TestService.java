@@ -1,5 +1,6 @@
 package com.test.service;
 
+import com.test.api.model.RulesDto;
 import com.test.model.Test;
 import com.test.model.dao.TestDAO;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -12,7 +13,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.time.Duration;
+import java.time.*;
 import java.util.ArrayList;
 import java.util.List;
 /**
@@ -28,7 +29,10 @@ public class TestService {
     public List<Test> getTests() { return testDAO.findAll();}
 
     @Transactional
-    public Test createTest(Test test) { return testDAO.save(test);}
+    public boolean createTest(RulesDto rulesDto) {
+        return true;
+    }
+
 
 
 

@@ -2,6 +2,7 @@ package com.test.api.controller.test;
 
 import com.test.model.Test;
 import com.test.service.TestService;
+import com.test.api.model.RulesDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
@@ -61,55 +62,53 @@ public class TestController {
     }
 
     @PostMapping
-    @Operation(
-        summary = "Test",
-        description = "Test"
+@Operation(
+    summary = "Test",
+    description = "Test"
+)
+@SecurityRequirement(name = "bearerAuth")
+@ApiResponses(value = {
+    @ApiResponse(
+        responseCode = "200",
+        description = "Заказ успешно создан",
+        content = @Content(
+            mediaType = "application/json",
+            schema = @Schema(implementation = Test.class)
+        )
+    ),
+    @ApiResponse(
+        responseCode = "400",
+        description = "Некорректные данные заказа"
+    ),
+    @ApiResponse(
+        responseCode = "401",
+        description = "Пользователь не аутентифицирован"
+    ),
+    @ApiResponse(
+        responseCode = "403",
+        description = "Недостаточно прав для создания заказа"
+    ),
+    @ApiResponse(
+        responseCode = "422",
+        description = "Невозможно создать заказ (например, товара нет в наличии)"
+    ),
+    @ApiResponse(
+        responseCode = "500",
+        description = "Внутренняя ошибка сервера"
     )
-    @SecurityRequirement(name = "bearerAuth")
-    @ApiResponses(value = {
-        @ApiResponse(
-            responseCode = "200",
-            description = "Заказ успешно создан",
-            content = @Content(
-                mediaType = "application/json",
-                schema = @Schema(implementation = Test.class)
-            )
-        ),
-        @ApiResponse(
-            responseCode = "400",
-            description = "Некорректные данные заказа"
-        ),
-        @ApiResponse(
-            responseCode = "401",
-            description = "Пользователь не аутентифицирован"
-        ),
-        @ApiResponse(
-            responseCode = "403",
-            description = "Недостаточно прав для создания заказа"
-        ),
-        @ApiResponse(
-            responseCode = "422",
-            description = "Невозможно создать заказ (например, товара нет в наличии)"
-        ),
-        @ApiResponse(
-            responseCode = "500",
-            description = "Внутренняя ошибка сервера"
+})
+public boolean createTest(
+    @Parameter(hidden = true)
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(
+        description = "Test",
+        required = true,
+        content = @Content(
+            mediaType = "application/json",
+            schema = @Schema(implementation = RulesDto.class)
         )
-    })
-    public Test createTest(
-        @Parameter(hidden = true)
+    )
+    @Valid @RequestBody RulesDto rulesDto) {
 
-        @io.swagger.v3.oas.annotations.parameters.RequestBody(
-            description = "Test",
-            required = true,
-            content = @Content(
-                mediaType = "application/json",
-                schema = @Schema(implementation = Test.class)
-            )
-        )
-        @Valid @RequestBody Test test) {
-
-
-        return testService.createTest(test);
-    }
+    return testService.createTest(rulesDto); // placeholder
+}
 }
